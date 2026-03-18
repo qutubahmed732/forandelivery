@@ -4,11 +4,14 @@ import Image from "next/image";
 import app from "./customer_app.png";
 import { FaGooglePlay } from "react-icons/fa6";
 import { BsApple } from "react-icons/bs";
-
+import { motion } from "framer-motion"
 export default function Banner() {
 
   return (
-    <div className="w-full mt-20">
+    <motion.div initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.3 }}
+      transition={{ duration: 1.5 }} className="w-full mt-20">
       <div className="max-w-4xl mx-auto text-center space-y-4">
 
         <div className="image w-80 h-140 border-8 border-white/40 rounded-[40px] overflow-hidden mx-auto mb-10">
@@ -46,6 +49,6 @@ export default function Banner() {
 
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }

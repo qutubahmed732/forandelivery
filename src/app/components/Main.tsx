@@ -19,14 +19,17 @@ export default function Main() {
   const bgOpacity = useTransform(
     scrollYProgress,
     [0, 0.5],
-    ["rgba(0, 0, 0, 0.5)", "rgba(0, 0, 0, 1)"]
+    ["rgba(0, 0, 0, 0.8)", "rgba(0, 0, 0, 1)"]
   );
 
   return (
     <>
-      <motion.main className="relative z-10 px-5 md:px-10 py-10 md:py-30 mt-[90vh]" style={{ backgroundColor: bgOpacity }}>
+      <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="relative z-10 px-5 md:px-10 py-10 md:py-30 mt-[90vh]" style={{ backgroundColor: bgOpacity }}>
 
-        <div className="py-5 md:py-15 mx-5 text-white ml-0 mr-auto md:w-1/2">
+        <motion.div initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.5 }}
+          transition={{ duration: 1.5 }} className="py-5 md:py-15 mx-5 text-white ml-0 mr-auto md:w-1/2">
           <div className="text-white flex flex-col items-start gap-5">
             <div className="flex flex-col items-start gap-2">
               <div className="w-8 h-8 md:w-12 md:h-12 overflow-hidden rounded-lg md:rounded-xl">
@@ -72,9 +75,12 @@ export default function Main() {
 
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="py-5 md:py-15 mx-5 text-white ml-auto mr-0 md:w-1/2 text-right">
+        <motion.div initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.5 }}
+          transition={{ duration: 1.5 }} className="py-5 md:py-15 mx-5 text-white ml-auto mr-0 md:w-1/2 text-right">
           <div className="text-white flex flex-col items-start gap-5 *:ml-auto *:mr-0">
             <div className="flex flex-col items-end gap-2 ml-auto mr-0">
               <div className="w-8 h-8 md:w-12 md:h-12 overflow-hidden rounded-lg md:rounded-xl">
@@ -128,9 +134,12 @@ export default function Main() {
 
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="py-5 md:py-15 mx-5 text-white ml-0 mr-auto md:w-1/2">
+        <motion.div initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.5 }}
+          transition={{ duration: 1.5 }} className="py-5 md:py-15 mx-5 text-white ml-0 mr-auto md:w-1/2">
           <div className="text-white flex flex-col items-start gap-5">
             <div className="flex flex-col items-start gap-2">
               <div className="w-8 h-8 md:w-12 md:h-12 overflow-hidden rounded-lg md:rounded-xl">
@@ -184,7 +193,7 @@ export default function Main() {
 
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <Banner />
       </motion.main>
